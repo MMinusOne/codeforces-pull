@@ -73,3 +73,5 @@ git clone https://github.com/MMinusOne/codeforces-pull.git
 ```
 
 The downloaded files are under `problems/`. API state and session cookies stay out of Git. One export workflow runs at a time. If another commit changes the same problem while an export runs, its checkpoint push can require resolving a Git conflict. GitHub-hosted IPs can still receive Codeforces access blocks, which are reported in the Actions logs.
+
+If hosted runners are blocked, run `npm run export:github` on your PC. It uses the working local HTTP client, exports with six workers, and pushes completed JSON files to GitHub after every batch of 100 attempts. It stops after up to 3,000 attempts or after four and a half hours before starting another batch. Set `EXPORT_LIMIT` to change the attempt limit. This uses your PC for fetching and the public repository for durable storage and sharing.

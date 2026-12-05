@@ -19,6 +19,7 @@
     "start": "node src/main.ts",
     "test": "node --test",
     "pull": "node scripts/pull.ts",
+    "export:github": "node scripts/github-export.ts",
     "typecheck": "tsc"
   }
 }
