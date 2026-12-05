@@ -1,0 +1,24 @@
+{
+  "name": "codeforces-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "impit": "^0.14.9",
+    "linkedom": "0.18.12",
+    "tough-cookie": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test",
+    "pull": "node scripts/pull.ts",
+    "typecheck": "tsc"
+  }
+}

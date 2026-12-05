@@ -1,0 +1,9 @@
+node_modules/
+problems.state/
+*.state/
+.env
+cookies.txt
+.dev.vars
+.dev.vars.*
+.wrangler/
+dist/

@@ -1,0 +1,4 @@
+import { spawnSync } from 'node:child_process';
+const result = spawnSync('git', ['pull', '--ff-only'], { stdio: 'inherit' });
+if (result.error) throw result.error;
+process.exitCode = result.status ?? 1;

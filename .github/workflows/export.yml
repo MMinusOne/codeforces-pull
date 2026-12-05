@@ -1,0 +1,45 @@
+name: Export Codeforces problems
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum missing statements to try this run
+        default: '3000'
+        required: true
+      gym:
+        description: Include Gym contests
+        type: boolean
+        default: true
+      refresh:
+        description: Refresh API catalogs
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: codeforces-export
+  cancel-in-progress: false
+jobs:
+  export:
+    # This prevents consuming paid runner minutes in private repositories.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck && npm test
+      - name: Export and commit checkpoints
+        run: node scripts/github-export.ts
+        env:
+          EXPORT_LIMIT: ${{ inputs.limit }}
+          EXPORT_GYM: ${{ inputs.gym }}
+          EXPORT_REFRESH: ${{ inputs.refresh }}
+          EXPORT_BRANCH: ${{ github.ref_name }}
