@@ -2,6 +2,13 @@ name: Export Codeforces problems
 on:
   workflow_dispatch:
     inputs:
+      runner:
+        description: Standard free runner in this public repository
+        type: choice
+        options:
+          - ubuntu-latest
+          - windows-latest
+        default: ubuntu-latest
       limit:
         description: Maximum missing statements to try this run
         default: '3000'
@@ -23,7 +30,7 @@ jobs:
   export:
     # This prevents consuming paid runner minutes in private repositories.
     if: github.event.repository.private == false
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4

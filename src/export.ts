@@ -5,11 +5,9 @@ import { isDeepStrictEqual } from 'node:util';
 import { CodeforcesClient, CrawlPaused } from './http.ts';
 import { selectStatement } from './statement.ts';
 import { HttpSession, type SessionOptions } from './session.ts';
-
 import { entry, entriesFromCatalog, type Problem, type Catalog, type GymContest, type Entry } from './catalog.ts';
 
 type Failure = { target: string; error: string };
-
 
 class ApiError extends Error {}
 

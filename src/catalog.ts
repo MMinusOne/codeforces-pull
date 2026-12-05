@@ -36,4 +36,3 @@ export function entriesFromCatalog(catalog: Catalog, source: 'problemset' | 'acm
     stats.get(key(problem.contestId, problem.index)) ?? null,
   ));
 }
-
